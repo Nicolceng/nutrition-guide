@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nicolceng.github.io/nutrition-guide/sitemap.xml

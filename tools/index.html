@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free TDEE Calculator & Macro Calculator | NutriGuide</title>
+<meta name="description" content="Calculate your Total Daily Energy Expenditure (TDEE) and optimal macros for free. Find out how many calories and macros you need to lose weight, build muscle, or maintain.">
+<link rel="canonical" href="https://nicolceng.github.io/nutrition-guide/tools/">
+<meta property="og:title" content="Free TDEE Calculator & Macro Calculator | NutriGuide">
+<meta property="og:description" content="Calculate your Total Daily Energy Expenditure (TDEE) and optimal macros for free. Find out how many calories and macros you need to lose weight, build muscle, or maintain.">
+<meta property="og:url" content="https://nicolceng.github.io/nutrition-guide/tools/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/nutrition-guide/assets/style.css">
+<!-- Google AdSense -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TDEE & Macro Calculator",
+  "description": "Free TDEE calculator and macro calculator to determine your daily calorie needs and optimal macros for your fitness goals.",
+  "url": "https://nicolceng.github.io/nutrition-guide/tools/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}</script>
+</head>
+<body>
+<header>
+<div class="header-inner">
+  <a href="/nutrition-guide/" class="logo">🥗 Nutri<span>Guide</span></a>
+  <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;">Your trusted nutrition resource</p>
+</div>
+</header>
+<nav><div class="nav-inner"><a href="/nutrition-guide/">Home</a>
+<a href="/nutrition-guide/recipes/">Recipes</a>
+<a href="/nutrition-guide/nutrition/">Nutrition</a>
+<a href="/nutrition-guide/storage/">Storage</a>
+<a href="/nutrition-guide/tools/" class="active">Tools</a>
+</div></nav><div class="breadcrumb"><a href="/nutrition-guide/">Home</a> › Nutrition Tools</div>
+<main>
+  <div style="text-align:center;padding:2rem 0 1rem;">
+    <h1 style="font-size:2rem;color:#0F3460">🧮 Free TDEE & Macro Calculator</h1>
+    <p style="color:#718096">Calculate your Total Daily Energy Expenditure and find your ideal macros for your fitness goals.</p>
+  </div>
+
+  <div class="ad-unit"></div>
+
+  <div class="calculator">
+    <h2>Step 1: Your Stats</h2>
+    <div class="form-group">
+      <label>Sex</label>
+      <select id="sex">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Age (years)</label>
+      <input type="number" id="age" placeholder="e.g. 28" min="15" max="80">
+    </div>
+    <div class="form-group">
+      <label>Weight (lbs)</label>
+      <input type="number" id="weight" placeholder="e.g. 165">
+    </div>
+    <div class="form-group">
+      <label>Height (inches)</label>
+      <input type="number" id="height" placeholder="e.g. 70 (5'10&quot;)">
+    </div>
+    <div class="form-group">
+      <label>Activity Level</label>
+      <select id="activity">
+        <option value="1.2">Sedentary (desk job, little/no exercise)</option>
+        <option value="1.375">Lightly Active (light exercise 1-3x/week)</option>
+        <option value="1.55" selected>Moderately Active (moderate exercise 3-5x/week)</option>
+        <option value="1.725">Very Active (hard exercise 6-7x/week)</option>
+        <option value="1.9">Extra Active (physical job or 2x daily training)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Goal</label>
+      <select id="goal">
+        <option value="cut">Lose Weight (cut 20% calories)</option>
+        <option value="maintain" selected>Maintain Weight</option>
+        <option value="bulk">Build Muscle (add 15% calories)</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" onclick="calculate()" style="width:100%;font-size:1.1rem">Calculate My Macros →</button>
+
+    <div id="results" class="result-box">
+      <div class="result-label">Your Daily Calorie Target</div>
+      <div class="result-main" id="calories">—</div>
+      <div class="result-label" style="margin-top:.25rem">calories per day</div>
+      <div style="margin-top:1rem;opacity:.8;font-size:.85rem">TDEE: <span id="tdee">—</span> cal/day</div>
+      <div class="macro-grid" style="margin-top:1.5rem">
+        <div class="macro-item">
+          <div class="macro-val" id="protein-g">—g</div>
+          <div class="macro-name">Protein</div>
+        </div>
+        <div class="macro-item">
+          <div class="macro-val" id="carbs-g">—g</div>
+          <div class="macro-name">Carbs</div>
+        </div>
+        <div class="macro-item">
+          <div class="macro-val" id="fat-g">—g</div>
+          <div class="macro-name">Fat</div>
+        </div>
+      </div>
+      <p style="margin-top:1rem;font-size:.8rem;opacity:.7">Based on Mifflin-St Jeor formula. Adjust based on results over 2-4 weeks.</p>
+    </div>
+  </div>
+
+  <div class="ad-unit"></div>
+
+  <div class="section" style="max-width:800px;margin:2rem auto;">
+    <h2 class="section-title">Understanding Your TDEE</h2>
+    <p>Your <strong>Total Daily Energy Expenditure (TDEE)</strong> is the total number of calories your body burns in a day, accounting for your basal metabolic rate (BMR) and activity level.</p>
+    
+    <h3>What is BMR?</h3>
+    <p>Basal Metabolic Rate is the energy your body needs just to stay alive — breathing, circulation, cell production. It accounts for about 60-70% of your TDEE.</p>
+    
+    <h3>How Are Macros Calculated?</h3>
+    <p>Our calculator uses research-backed macro ratios:</p>
+    <ul>
+      <li><strong>Protein:</strong> 0.8-1.2g per lb of body weight (supports muscle preservation)</li>
+      <li><strong>Fat:</strong> 25-30% of total calories (supports hormones and brain health)</li>
+      <li><strong>Carbohydrates:</strong> Remaining calories after protein and fat (primary energy source)</li>
+    </ul>
+
+    <h3>Tips for Hitting Your Macros</h3>
+    <ul>
+      <li>Weigh your food with a kitchen scale for accuracy</li>
+      <li>Use a tracking app like MyFitnessPal or Cronometer</li>
+      <li>Adjust calories based on real-world results every 2 weeks</li>
+      <li>Prioritize protein — it's the most important macro</li>
+      <li>Don't stress about hitting macros perfectly — within 10% is fine</li>
+    </ul>
+  </div>
+
+  <!-- AMAZON_AFFILIATE_LINK -->
+  <div style="background:#f8f9fa;border-radius:12px;padding:1.5rem;text-align:center;margin:2rem auto;max-width:600px;">
+    <strong>🛒 Level Up Your Tracking</strong>
+    <p style="margin:.5rem 0;color:#718096;font-size:.9rem">A food scale is the #1 tool for accurate macro tracking. Highly recommended!</p>
+  </div>
+
+  <script>
+  function calculate() {
+    const sex = document.getElementById('sex').value;
+    const age = parseFloat(document.getElementById('age').value);
+    const weight = parseFloat(document.getElementById('weight').value);
+    const height = parseFloat(document.getElementById('height').value);
+    const activity = parseFloat(document.getElementById('activity').value);
+    const goal = document.getElementById('goal').value;
+
+    if (!age || !weight || !height) {
+      alert('Please fill in all fields!');
+      return;
+    }
+
+    // Convert to metric
+    const weightKg = weight * 0.453592;
+    const heightCm = height * 2.54;
+
+    // Mifflin-St Jeor BMR
+    let bmr;
+    if (sex === 'male') {
+      bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + 5;
+    } else {
+      bmr = 10 * weightKg + 6.25 * heightCm - 5 * age - 161;
+    }
+
+    const tdee = Math.round(bmr * activity);
+    let targetCals;
+
+    if (goal === 'cut') targetCals = Math.round(tdee * 0.80);
+    else if (goal === 'bulk') targetCals = Math.round(tdee * 1.15);
+    else targetCals = tdee;
+
+    // Macros
+    const proteinG = Math.round(weight * 0.9); // 0.9g per lb
+    const fatG = Math.round(targetCals * 0.27 / 9);
+    const carbsG = Math.round((targetCals - proteinG * 4 - fatG * 9) / 4);
+
+    document.getElementById('tdee').textContent = tdee;
+    document.getElementById('calories').textContent = targetCals;
+    document.getElementById('protein-g').textContent = proteinG + 'g';
+    document.getElementById('carbs-g').textContent = Math.max(0, carbsG) + 'g';
+    document.getElementById('fat-g').textContent = fatG + 'g';
+
+    const results = document.getElementById('results');
+    results.classList.add('show');
+    results.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }
+  </script>
+</main>
+<footer>
+<div class="footer-grid">
+  <div class="footer-col">
+    <h4>🥗 NutriGuide</h4>
+    <p style="font-size:0.85rem;">Your trusted source for nutrition facts, healthy recipes, and food storage guides.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Recipes</h4>
+    <ul>
+      <li><a href="/nutrition-guide/recipes/">All Recipes</a></li>
+      <li><a href="/nutrition-guide/recipes/chicken-breast-meal-prep.html">Meal Prep</a></li>
+      <li><a href="/nutrition-guide/recipes/overnight-oats.html">Breakfast</a></li>
+      <li><a href="/nutrition-guide/recipes/protein-smoothie.html">Smoothies</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Nutrition</h4>
+    <ul>
+      <li><a href="/nutrition-guide/nutrition/">All Foods</a></li>
+      <li><a href="/nutrition-guide/nutrition/chicken-breast.html">Chicken Breast</a></li>
+      <li><a href="/nutrition-guide/nutrition/salmon.html">Salmon</a></li>
+      <li><a href="/nutrition-guide/nutrition/eggs.html">Eggs</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Tools</h4>
+    <ul>
+      <li><a href="/nutrition-guide/tools/">TDEE Calculator</a></li>
+      <li><a href="/nutrition-guide/tools/">Macro Calculator</a></li>
+      <li><a href="/nutrition-guide/storage/">Food Storage Guide</a></li>
+    </ul>
+  </div>
+</div>
+<div class="footer-bottom">
+  <p>&copy; 2025 NutriGuide. All rights reserved.</p>
+  <p class="footer-disclaimer">This site is for informational purposes only. Always consult a registered dietitian for personalized advice. We may earn commissions from affiliate links.</p>
+</div>
+</footer>
+</body></html>
