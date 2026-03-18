@@ -2,630 +2,191 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Food Storage Guides | NutriGuide</title>
-<meta name="description" content="How long does every food last? Complete fridge, freezer, and pantry storage times for 40+ foods.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Food Storage Guide — How Long Does Food Last?</title>
+<meta name="description" content="How long does food last in the fridge, freezer, and pantry? Complete food storage guide with times and safety tips.">
 <link rel="canonical" href="https://nicolceng.github.io/nutrition-guide/storage/">
-<meta property="og:title" content="Food Storage Guides | NutriGuide">
-<meta property="og:description" content="How long does every food last? Complete fridge, freezer, and pantry storage times for 40+ foods.">
-<meta property="og:url" content="https://nicolceng.github.io/nutrition-guide/storage/">
+<meta property="og:title" content="Food Storage Guide — How Long Does Food Last?">
+<meta property="og:description" content="How long does food last in the fridge, freezer, and pantry? Complete food storage guide with times and safety tips.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/nutrition-guide/assets/style.css">
-<!-- Google AdSense -->
-<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Food Storage Guides",
-  "description": "How long does every food last? Complete fridge, freezer, and pantry storage times for 40+ foods.",
-  "url": "https://nicolceng.github.io/nutrition-guide/storage/"
-}</script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#222;background:#f8f9fa}
+header{background:#0F3460;color:#fff;padding:0}
+.header-inner{max-width:1100px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.logo{font-size:22px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-0.5px}
+.logo span{color:#E94560}
+nav a{color:#cdd;text-decoration:none;margin-left:18px;font-size:14px;font-weight:500}
+nav a:hover{color:#E94560}
+.hero{background:linear-gradient(135deg,#0F3460,#16213E);color:#fff;padding:60px 20px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,52px);font-weight:800;margin-bottom:14px;line-height:1.15}
+.hero p{font-size:18px;opacity:.8;max-width:600px;margin:0 auto 28px}
+.hero-badge{display:inline-block;background:rgba(233,69,96,.2);border:1px solid #E94560;color:#fff;padding:6px 18px;border-radius:20px;font-size:13px;margin-bottom:16px}
+main{max-width:1100px;margin:0 auto;padding:40px 20px}
+.section-title{font-size:26px;font-weight:800;margin-bottom:6px;color:#0F3460}
+.section-sub{color:#666;margin-bottom:28px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-bottom:40px}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);overflow:hidden;transition:transform .18s,box-shadow .18s;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 24px rgba(0,0,0,.13)}
+.card-img{background:linear-gradient(135deg,#0F3460,#E94560);height:120px;display:flex;align-items:center;justify-content:center;font-size:52px}
+.card-body{padding:16px;flex:1}
+.card-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#E94560;margin-bottom:6px}
+.card-title{font-size:16px;font-weight:700;margin-bottom:6px;line-height:1.35}
+.card-meta{font-size:12px;color:#888;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:#e8f4fd;color:#0F3460;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:600}
+.badge.red{background:#fde8ec;color:#E94560}
+.badge.green{background:#e8fdf0;color:#1a7a3c}
+article.content{max-width:780px}
+article h1{font-size:clamp(26px,4vw,42px);font-weight:800;color:#0F3460;margin-bottom:12px;line-height:1.2}
+article .meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;color:#666;font-size:14px;align-items:center}
+article .meta span{display:flex;align-items:center;gap:4px}
+.nutrition-box{background:#0F3460;color:#fff;border-radius:12px;padding:24px;margin:28px 0}
+.nutrition-box h3{font-size:18px;margin-bottom:16px;font-weight:700}
+.nutrition-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.nutrition-item{background:rgba(255,255,255,.1);border-radius:8px;padding:12px;text-align:center}
+.nutrition-item .val{font-size:22px;font-weight:800;color:#E94560}
+.nutrition-item .lbl{font-size:11px;opacity:.8;margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
+.ingredients{background:#f0f7ff;border-radius:10px;padding:20px 24px;margin:20px 0}
+.ingredients h3{font-size:17px;font-weight:700;margin-bottom:12px;color:#0F3460}
+.ingredients ul{list-style:none;padding:0}
+.ingredients li{padding:5px 0;border-bottom:1px solid #dce8f5;font-size:15px}
+.ingredients li:last-child{border:none}
+.ingredients li::before{content:"•";color:#E94560;font-weight:700;margin-right:8px}
+.steps{counter-reset:step}
+.step{display:flex;gap:16px;margin-bottom:18px;padding:16px;background:#fff;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.step-num{background:#0F3460;color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+.step-text{font-size:15px;line-height:1.6;padding-top:4px}
+.storage-table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.07)}
+.storage-table th{background:#0F3460;color:#fff;padding:12px 16px;text-align:left;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.storage-table td{padding:12px 16px;border-bottom:1px solid #eee;font-size:14px}
+.storage-table tr:last-child td{border:none}
+.storage-table tr:nth-child(even) td{background:#f8f9fa}
+.good{color:#1a7a3c;font-weight:700}
+.warn{color:#b85c00;font-weight:700}
+.table-wrap{overflow-x:auto}
+.tool-box{background:#fff;border-radius:12px;padding:28px;box-shadow:0 2px 16px rgba(0,0,0,.08);margin-bottom:28px}
+.tool-box h2{font-size:22px;font-weight:800;margin-bottom:18px;color:#0F3460}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:#555;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.form-group input,select{width:100%;padding:10px 14px;border:2px solid #e0e0e0;border-radius:8px;font-size:15px;transition:border-color .15s}
+.form-group input:focus,select:focus{outline:none;border-color:#0F3460}
+.calc-btn{background:#E94560;color:#fff;border:none;padding:13px 32px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;transition:background .15s}
+.calc-btn:hover{background:#c73250}
+.results{display:none;background:#f0f7ff;border-radius:10px;padding:20px;margin-top:18px}
+.results.show{display:block}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.result-item{background:#fff;border-radius:8px;padding:14px;text-align:center;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.result-item .num{font-size:26px;font-weight:800;color:#0F3460}
+.result-item .unit{font-size:13px;color:#888;margin-top:2px}
+.ad-unit{background:#f8f9fa;border:1px dashed #ccc;border-radius:6px;padding:20px;text-align:center;color:#aaa;font-size:12px;margin:24px 0}
+.related{margin-top:40px}
+.related h3{font-size:20px;font-weight:700;color:#0F3460;margin-bottom:16px}
+footer{background:#16213E;color:#aaa;text-align:center;padding:32px 20px;margin-top:60px;font-size:13px}
+footer a{color:#ccc;margin:0 10px}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}.hero{padding:40px 16px}main{padding:24px 16px}}
+</style>
 </head>
 <body>
 <header>
 <div class="header-inner">
-  <a href="/nutrition-guide/" class="logo">🥗 Nutri<span>Guide</span></a>
-  <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;">Your trusted nutrition resource</p>
+  <a href="https://nicolceng.github.io/nutrition-guide/" class="logo">Nutrition<span>Guide</span>.pro</a>
+  <nav>
+    <a href="https://nicolceng.github.io/nutrition-guide/recipes/">🥗 Recipes</a>
+    <a href="https://nicolceng.github.io/nutrition-guide/nutrition/">📊 Nutrition</a>
+    <a href="https://nicolceng.github.io/nutrition-guide/storage/">🧊 Food Storage</a>
+    <a href="https://nicolceng.github.io/nutrition-guide/tools/">🔢 Calculators</a>
+  </nav>
 </div>
 </header>
-<nav><div class="nav-inner"><a href="/nutrition-guide/">Home</a>
-<a href="/nutrition-guide/recipes/">Recipes</a>
-<a href="/nutrition-guide/nutrition/">Nutrition</a>
-<a href="/nutrition-guide/storage/" class="active">Storage</a>
-<a href="/nutrition-guide/tools/">Tools</a>
-</div></nav><div class="breadcrumb"><a href="/nutrition-guide/">Home</a> › Food Storage Guides</div>
-<main>
-  <div style="text-align:center;padding:2.5rem 0 1.5rem;">
-    <div style="font-size:3rem">❄️</div>
-    <h1 style="font-size:2rem;color:#0F3460;margin:.5rem 0">Food Storage Guides</h1>
-    <p style="color:#718096;max-width:600px;margin:0 auto">How long does every food last? Complete fridge, freezer, and pantry storage times for 40+ foods.</p>
+<div class="hero" style="padding:40px 20px"><h1>Food Storage Guide</h1><p>How long does your food last? Fridge, freezer and pantry times for every food.</p></div>
+<main><div class="ad-unit"><!-- AdSense --></div><div class="grid"><a href="https://nicolceng.github.io/nutrition-guide/storage/raw-chicken/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🍗</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Raw Chicken Last?</div>
+    <div class="card-meta"><span>❄️ 1-2 days</span><span>🧊 9 months</span></div>
   </div>
-  <div class="ad-unit"></div>
-  <div class="cards-grid">
-    <a href="/nutrition-guide/storage/chicken-raw.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🍗</div>
-        <div class="card-body">
-          <div class="card-category">Poultry</div>
-          <h3>How Long Does Chicken (Raw) Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 1-2d</span>
-            <span>❄️ Freezer: 365d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/chicken-cooked.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🍗</div>
-        <div class="card-body">
-          <div class="card-category">Poultry</div>
-          <h3>How Long Does Chicken (Cooked) Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 3-4d</span>
-            <span>❄️ Freezer: 120d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/beef-raw.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🥩</div>
-        <div class="card-body">
-          <div class="card-category">Meat</div>
-          <h3>How Long Does Beef (Raw) Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 3-5d</span>
-            <span>❄️ Freezer: 365d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/beef-cooked.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🥩</div>
-        <div class="card-body">
-          <div class="card-category">Meat</div>
-          <h3>How Long Does Beef (Cooked) Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 3-4d</span>
-            <span>❄️ Freezer: 90d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/fish-raw.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🐟</div>
-        <div class="card-body">
-          <div class="card-category">Seafood</div>
-          <h3>How Long Does Fish (Raw) Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 1-2d</span>
-            <span>❄️ Freezer: 180d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/fish-cooked.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🐟</div>
-        <div class="card-body">
-          <div class="card-category">Seafood</div>
-          <h3>How Long Does Fish (Cooked) Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 3-4d</span>
-            <span>❄️ Freezer: 90d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/eggs.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🥚</div>
-        <div class="card-body">
-          <div class="card-category">Dairy/Eggs</div>
-          <h3>How Long Does Eggs Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 35-45d</span>
-            <span>❄️ Freezer: 365 (beaten)d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/milk.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🥛</div>
-        <div class="card-body">
-          <div class="card-category">Dairy/Eggs</div>
-          <h3>How Long Does Milk Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 7d</span>
-            <span>❄️ Freezer: 90d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/yogurt.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🫙</div>
-        <div class="card-body">
-          <div class="card-category">Dairy/Eggs</div>
-          <h3>How Long Does Yogurt Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 14d</span>
-            <span>❄️ Freezer: 60d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/cheese-hard.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🧀</div>
-        <div class="card-body">
-          <div class="card-category">Dairy/Eggs</div>
-          <h3>How Long Does Cheese (Hard) Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 21-28d</span>
-            <span>❄️ Freezer: 180d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/cheese-soft.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🧀</div>
-        <div class="card-body">
-          <div class="card-category">Dairy/Eggs</div>
-          <h3>How Long Does Cheese (Soft) Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 7-14d</span>
-            <span>❄️ Freezer: 60d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/butter.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🧈</div>
-        <div class="card-body">
-          <div class="card-category">Dairy/Eggs</div>
-          <h3>How Long Does Butter Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 30d</span>
-            <span>❄️ Freezer: 365d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/broccoli.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🥦</div>
-        <div class="card-body">
-          <div class="card-category">Vegetables</div>
-          <h3>How Long Does Broccoli Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 3-5d</span>
-            <span>❄️ Freezer: 365 (blanched)d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/spinach.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🥬</div>
-        <div class="card-body">
-          <div class="card-category">Vegetables</div>
-          <h3>How Long Does Spinach Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 5-7d</span>
-            <span>❄️ Freezer: 365 (blanched)d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/lettuce.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🥬</div>
-        <div class="card-body">
-          <div class="card-category">Vegetables</div>
-          <h3>How Long Does Lettuce Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 7-10d</span>
-            <span>❄️ Freezer: N/Ad</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/carrots.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🥕</div>
-        <div class="card-body">
-          <div class="card-category">Vegetables</div>
-          <h3>How Long Does Carrots Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 21-28d</span>
-            <span>❄️ Freezer: 365 (blanched)d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/tomatoes.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🍅</div>
-        <div class="card-body">
-          <div class="card-category">Vegetables</div>
-          <h3>How Long Does Tomatoes Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 5-7d</span>
-            <span>❄️ Freezer: 180 (cooked)d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/strawberries.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🍓</div>
-        <div class="card-body">
-          <div class="card-category">Fruits</div>
-          <h3>How Long Does Strawberries Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 5-7d</span>
-            <span>❄️ Freezer: 365d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/blueberries.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🫐</div>
-        <div class="card-body">
-          <div class="card-category">Fruits</div>
-          <h3>How Long Does Blueberries Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 10-14d</span>
-            <span>❄️ Freezer: 365d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/bananas.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🍌</div>
-        <div class="card-body">
-          <div class="card-category">Fruits</div>
-          <h3>How Long Does Bananas Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 3-5 (ripe)d</span>
-            <span>❄️ Freezer: 90d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/avocados.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🥑</div>
-        <div class="card-body">
-          <div class="card-category">Fruits</div>
-          <h3>How Long Does Avocados Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 3-5 (ripe)d</span>
-            <span>❄️ Freezer: 90 (mashed)d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/apples.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🍎</div>
-        <div class="card-body">
-          <div class="card-category">Fruits</div>
-          <h3>How Long Does Apples Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 30-45d</span>
-            <span>❄️ Freezer: 365 (sliced)d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/potatoes.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🥔</div>
-        <div class="card-body">
-          <div class="card-category">Vegetables</div>
-          <h3>How Long Does Potatoes Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: N/A (not recommended)d</span>
-            <span>❄️ Freezer: 365 (cooked)d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/onions.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🧅</div>
-        <div class="card-body">
-          <div class="card-category">Vegetables</div>
-          <h3>How Long Does Onions Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 30-60 (cut)d</span>
-            <span>❄️ Freezer: 365 (diced)d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/garlic.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🧄</div>
-        <div class="card-body">
-          <div class="card-category">Vegetables</div>
-          <h3>How Long Does Garlic Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: N/A (whole)d</span>
-            <span>❄️ Freezer: 180 (minced)d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/cooked-rice.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🍚</div>
-        <div class="card-body">
-          <div class="card-category">Grains/Leftovers</div>
-          <h3>How Long Does Cooked Rice Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 5-7d</span>
-            <span>❄️ Freezer: 180d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/cooked-pasta.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🍝</div>
-        <div class="card-body">
-          <div class="card-category">Grains/Leftovers</div>
-          <h3>How Long Does Cooked Pasta Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 5d</span>
-            <span>❄️ Freezer: 90d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/soupbroth.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🍲</div>
-        <div class="card-body">
-          <div class="card-category">Grains/Leftovers</div>
-          <h3>How Long Does Soup/Broth Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 3-4d</span>
-            <span>❄️ Freezer: 365d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/leftovers-general.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🫙</div>
-        <div class="card-body">
-          <div class="card-category">Grains/Leftovers</div>
-          <h3>How Long Does Leftovers (General) Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 3-4d</span>
-            <span>❄️ Freezer: 90-180d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/bread.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🍞</div>
-        <div class="card-body">
-          <div class="card-category">Bakery</div>
-          <h3>How Long Does Bread Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 7-14d</span>
-            <span>❄️ Freezer: 90d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/deli-meat.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🥓</div>
-        <div class="card-body">
-          <div class="card-category">Meat</div>
-          <h3>How Long Does Deli Meat Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 3-5 (opened)d</span>
-            <span>❄️ Freezer: 60d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/bacon.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🥓</div>
-        <div class="card-body">
-          <div class="card-category">Meat</div>
-          <h3>How Long Does Bacon Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 7 (opened)d</span>
-            <span>❄️ Freezer: 30d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/sausage.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🌭</div>
-        <div class="card-body">
-          <div class="card-category">Meat</div>
-          <h3>How Long Does Sausage Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 1-2 (fresh raw)d</span>
-            <span>❄️ Freezer: 60d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/tofu.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🫘</div>
-        <div class="card-body">
-          <div class="card-category">Plant-Based</div>
-          <h3>How Long Does Tofu Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 5-7 (opened)d</span>
-            <span>❄️ Freezer: 90d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/hummus.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🫘</div>
-        <div class="card-body">
-          <div class="card-category">Condiments</div>
-          <h3>How Long Does Hummus Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 7 (opened)d</span>
-            <span>❄️ Freezer: 90d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/mayo.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🫙</div>
-        <div class="card-body">
-          <div class="card-category">Condiments</div>
-          <h3>How Long Does Mayo Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 60 (opened)d</span>
-            <span>❄️ Freezer: N/Ad</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/salad-dressing.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🫙</div>
-        <div class="card-body">
-          <div class="card-category">Condiments</div>
-          <h3>How Long Does Salad Dressing Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 30-90 (opened)d</span>
-            <span>❄️ Freezer: N/Ad</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/olive-oil.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🫙</div>
-        <div class="card-body">
-          <div class="card-category">Condiments</div>
-          <h3>How Long Does Olive Oil Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: N/A (solidifies)d</span>
-            <span>❄️ Freezer: N/Ad</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/nuts.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🥜</div>
-        <div class="card-body">
-          <div class="card-category">Pantry</div>
-          <h3>How Long Does Nuts Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 180d</span>
-            <span>❄️ Freezer: 365d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/seeds.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🌱</div>
-        <div class="card-body">
-          <div class="card-category">Pantry</div>
-          <h3>How Long Does Seeds Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 180d</span>
-            <span>❄️ Freezer: 365d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/frozen-vegetables.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">❄️</div>
-        <div class="card-body">
-          <div class="card-category">Frozen</div>
-          <h3>How Long Does Frozen Vegetables Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: 3-4 (thawed)d</span>
-            <span>❄️ Freezer: 365-540d</span>
-          </div>
-        </div>
-      </div>
-    </a>
-    <a href="/nutrition-guide/storage/ice-cream.html" class="card-link">
-      <div class="card">
-        <div class="card-img" style="background:linear-gradient(135deg,#E94560,#0F3460)">🍦</div>
-        <div class="card-body">
-          <div class="card-category">Frozen</div>
-          <h3>How Long Does Ice Cream Last?</h3>
-          <div class="card-meta" style="margin-top:.5rem">
-            <span>🧊 Fridge: N/Ad</span>
-            <span>❄️ Freezer: 60-90d</span>
-          </div>
-        </div>
-      </div>
-    </a>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/cooked-chicken/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🍗</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Cooked Chicken Last?</div>
+    <div class="card-meta"><span>❄️ 3-4 days</span><span>🧊 4 months</span></div>
   </div>
-  <div class="ad-unit"></div>
-</main><footer>
-<div class="footer-grid">
-  <div class="footer-col">
-    <h4>🥗 NutriGuide</h4>
-    <p style="font-size:0.85rem;">Your trusted source for nutrition facts, healthy recipes, and food storage guides.</p>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/raw-salmon/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🐟</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Raw Salmon Last?</div>
+    <div class="card-meta"><span>❄️ 1-2 days</span><span>🧊 3 months</span></div>
   </div>
-  <div class="footer-col">
-    <h4>Recipes</h4>
-    <ul>
-      <li><a href="/nutrition-guide/recipes/">All Recipes</a></li>
-      <li><a href="/nutrition-guide/recipes/chicken-breast-meal-prep.html">Meal Prep</a></li>
-      <li><a href="/nutrition-guide/recipes/overnight-oats.html">Breakfast</a></li>
-      <li><a href="/nutrition-guide/recipes/protein-smoothie.html">Smoothies</a></li>
-    </ul>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/eggs/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🥚</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Eggs Last?</div>
+    <div class="card-meta"><span>❄️ 3-5 weeks</span><span>🧊 1 year (beaten)</span></div>
   </div>
-  <div class="footer-col">
-    <h4>Nutrition</h4>
-    <ul>
-      <li><a href="/nutrition-guide/nutrition/">All Foods</a></li>
-      <li><a href="/nutrition-guide/nutrition/chicken-breast.html">Chicken Breast</a></li>
-      <li><a href="/nutrition-guide/nutrition/salmon.html">Salmon</a></li>
-      <li><a href="/nutrition-guide/nutrition/eggs.html">Eggs</a></li>
-    </ul>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/avocado/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🥑</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Avocados Last?</div>
+    <div class="card-meta"><span>❄️ 3-5 days (ripe)</span><span>🧊 3-6 months (mashed with lemon)</span></div>
   </div>
-  <div class="footer-col">
-    <h4>Tools</h4>
-    <ul>
-      <li><a href="/nutrition-guide/tools/">TDEE Calculator</a></li>
-      <li><a href="/nutrition-guide/tools/">Macro Calculator</a></li>
-      <li><a href="/nutrition-guide/storage/">Food Storage Guide</a></li>
-    </ul>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/milk/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🥛</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Milk Last?</div>
+    <div class="card-meta"><span>❄️ 5-7 days after opening</span><span>🧊 3 months</span></div>
   </div>
-</div>
-<div class="footer-bottom">
-  <p>&copy; 2025 NutriGuide. All rights reserved.</p>
-  <p class="footer-disclaimer">This site is for informational purposes only. Always consult a registered dietitian for personalized advice. We may earn commissions from affiliate links.</p>
-</div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/bread/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🍞</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Bread Last?</div>
+    <div class="card-meta"><span>❄️ Extends by 1 week but affects texture</span><span>🧊 3 months</span></div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/ground-beef/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🥩</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Ground Beef Last?</div>
+    <div class="card-meta"><span>❄️ 1-2 days (raw)</span><span>🧊 3-4 months</span></div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/leafy-greens/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🥬</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Leafy Greens (Spinach, Kale, Lettuce) Last?</div>
+    <div class="card-meta"><span>❄️ 3-7 days</span><span>🧊 3 months (blanched)</span></div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/cooked-rice/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🍚</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Cooked Rice Last?</div>
+    <div class="card-meta"><span>❄️ 3-4 days</span><span>🧊 1 month</span></div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/strawberries/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🍓</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Strawberries Last?</div>
+    <div class="card-meta"><span>❄️ 3-7 days</span><span>🧊 12 months</span></div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/bananas/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🍌</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Bananas Last?</div>
+    <div class="card-meta"><span>❄️ Slows ripening — skin blackens but flesh stays good</span><span>🧊 3 months (peeled)</span></div>
+  </div>
+</a></div></main>
+<footer>
+  <p>© 2026 NutritionGuide.pro · <a href="https://nicolceng.github.io/nutrition-guide/">Home</a> · <a href="https://nicolceng.github.io/nutrition-guide/recipes/">Recipes</a> · <a href="https://nicolceng.github.io/nutrition-guide/nutrition/">Nutrition Facts</a> · <a href="https://nicolceng.github.io/nutrition-guide/storage/">Food Storage</a> · <a href="https://nicolceng.github.io/nutrition-guide/tools/">Calculators</a></p>
+  <p style="margin-top:8px;font-size:11px">Nutritional information is for educational purposes only. Always consult a healthcare professional for medical advice.</p>
 </footer>
 </body></html>

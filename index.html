@@ -2,377 +2,307 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NutriGuide — Nutrition Facts, Healthy Recipes & Food Storage Guide</title>
-<meta name="description" content="Your complete guide to nutrition facts, healthy recipes, and food storage. Discover 170+ pages of evidence-based nutrition content.">
-<link rel="canonical" href="https://nicolceng.github.io/nutrition-guide">
-<meta property="og:title" content="NutriGuide — Nutrition Facts, Healthy Recipes & Food Storage Guide">
-<meta property="og:description" content="Your complete guide to nutrition facts, healthy recipes, and food storage. Discover 170+ pages of evidence-based nutrition content.">
-<meta property="og:url" content="https://nicolceng.github.io/nutrition-guide">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nutrition Guide — Healthy Recipes, Nutrition Facts & Food Storage</title>
+<meta name="description" content="Free nutrition information: healthy recipes, food nutrition facts, food storage guides, TDEE calculator, and macro calculator.">
+<link rel="canonical" href="https://nicolceng.github.io/nutrition-guide/">
+<meta property="og:title" content="Nutrition Guide — Healthy Recipes, Nutrition Facts & Food Storage">
+<meta property="og:description" content="Free nutrition information: healthy recipes, food nutrition facts, food storage guides, TDEE calculator, and macro calculator.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/nutrition-guide/assets/style.css">
-<!-- Google AdSense -->
-<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "NutriGuide",
-  "url": "https://nicolceng.github.io/nutrition-guide",
-  "description": "Nutrition facts, healthy recipes, and food storage guides for a healthier you.",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://nicolceng.github.io/nutrition-guide/search?q={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
-}</script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#222;background:#f8f9fa}
+header{background:#0F3460;color:#fff;padding:0}
+.header-inner{max-width:1100px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.logo{font-size:22px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-0.5px}
+.logo span{color:#E94560}
+nav a{color:#cdd;text-decoration:none;margin-left:18px;font-size:14px;font-weight:500}
+nav a:hover{color:#E94560}
+.hero{background:linear-gradient(135deg,#0F3460,#16213E);color:#fff;padding:60px 20px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,52px);font-weight:800;margin-bottom:14px;line-height:1.15}
+.hero p{font-size:18px;opacity:.8;max-width:600px;margin:0 auto 28px}
+.hero-badge{display:inline-block;background:rgba(233,69,96,.2);border:1px solid #E94560;color:#fff;padding:6px 18px;border-radius:20px;font-size:13px;margin-bottom:16px}
+main{max-width:1100px;margin:0 auto;padding:40px 20px}
+.section-title{font-size:26px;font-weight:800;margin-bottom:6px;color:#0F3460}
+.section-sub{color:#666;margin-bottom:28px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-bottom:40px}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);overflow:hidden;transition:transform .18s,box-shadow .18s;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 24px rgba(0,0,0,.13)}
+.card-img{background:linear-gradient(135deg,#0F3460,#E94560);height:120px;display:flex;align-items:center;justify-content:center;font-size:52px}
+.card-body{padding:16px;flex:1}
+.card-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#E94560;margin-bottom:6px}
+.card-title{font-size:16px;font-weight:700;margin-bottom:6px;line-height:1.35}
+.card-meta{font-size:12px;color:#888;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:#e8f4fd;color:#0F3460;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:600}
+.badge.red{background:#fde8ec;color:#E94560}
+.badge.green{background:#e8fdf0;color:#1a7a3c}
+article.content{max-width:780px}
+article h1{font-size:clamp(26px,4vw,42px);font-weight:800;color:#0F3460;margin-bottom:12px;line-height:1.2}
+article .meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;color:#666;font-size:14px;align-items:center}
+article .meta span{display:flex;align-items:center;gap:4px}
+.nutrition-box{background:#0F3460;color:#fff;border-radius:12px;padding:24px;margin:28px 0}
+.nutrition-box h3{font-size:18px;margin-bottom:16px;font-weight:700}
+.nutrition-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.nutrition-item{background:rgba(255,255,255,.1);border-radius:8px;padding:12px;text-align:center}
+.nutrition-item .val{font-size:22px;font-weight:800;color:#E94560}
+.nutrition-item .lbl{font-size:11px;opacity:.8;margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
+.ingredients{background:#f0f7ff;border-radius:10px;padding:20px 24px;margin:20px 0}
+.ingredients h3{font-size:17px;font-weight:700;margin-bottom:12px;color:#0F3460}
+.ingredients ul{list-style:none;padding:0}
+.ingredients li{padding:5px 0;border-bottom:1px solid #dce8f5;font-size:15px}
+.ingredients li:last-child{border:none}
+.ingredients li::before{content:"•";color:#E94560;font-weight:700;margin-right:8px}
+.steps{counter-reset:step}
+.step{display:flex;gap:16px;margin-bottom:18px;padding:16px;background:#fff;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.step-num{background:#0F3460;color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+.step-text{font-size:15px;line-height:1.6;padding-top:4px}
+.storage-table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.07)}
+.storage-table th{background:#0F3460;color:#fff;padding:12px 16px;text-align:left;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.storage-table td{padding:12px 16px;border-bottom:1px solid #eee;font-size:14px}
+.storage-table tr:last-child td{border:none}
+.storage-table tr:nth-child(even) td{background:#f8f9fa}
+.good{color:#1a7a3c;font-weight:700}
+.warn{color:#b85c00;font-weight:700}
+.table-wrap{overflow-x:auto}
+.tool-box{background:#fff;border-radius:12px;padding:28px;box-shadow:0 2px 16px rgba(0,0,0,.08);margin-bottom:28px}
+.tool-box h2{font-size:22px;font-weight:800;margin-bottom:18px;color:#0F3460}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:#555;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.form-group input,select{width:100%;padding:10px 14px;border:2px solid #e0e0e0;border-radius:8px;font-size:15px;transition:border-color .15s}
+.form-group input:focus,select:focus{outline:none;border-color:#0F3460}
+.calc-btn{background:#E94560;color:#fff;border:none;padding:13px 32px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;transition:background .15s}
+.calc-btn:hover{background:#c73250}
+.results{display:none;background:#f0f7ff;border-radius:10px;padding:20px;margin-top:18px}
+.results.show{display:block}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.result-item{background:#fff;border-radius:8px;padding:14px;text-align:center;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.result-item .num{font-size:26px;font-weight:800;color:#0F3460}
+.result-item .unit{font-size:13px;color:#888;margin-top:2px}
+.ad-unit{background:#f8f9fa;border:1px dashed #ccc;border-radius:6px;padding:20px;text-align:center;color:#aaa;font-size:12px;margin:24px 0}
+.related{margin-top:40px}
+.related h3{font-size:20px;font-weight:700;color:#0F3460;margin-bottom:16px}
+footer{background:#16213E;color:#aaa;text-align:center;padding:32px 20px;margin-top:60px;font-size:13px}
+footer a{color:#ccc;margin:0 10px}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}.hero{padding:40px 16px}main{padding:24px 16px}}
+</style>
 </head>
 <body>
 <header>
 <div class="header-inner">
-  <a href="/nutrition-guide/" class="logo">🥗 Nutri<span>Guide</span></a>
-  <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;">Your trusted nutrition resource</p>
+  <a href="https://nicolceng.github.io/nutrition-guide/" class="logo">Nutrition<span>Guide</span>.pro</a>
+  <nav>
+    <a href="https://nicolceng.github.io/nutrition-guide/recipes/">🥗 Recipes</a>
+    <a href="https://nicolceng.github.io/nutrition-guide/nutrition/">📊 Nutrition</a>
+    <a href="https://nicolceng.github.io/nutrition-guide/storage/">🧊 Food Storage</a>
+    <a href="https://nicolceng.github.io/nutrition-guide/tools/">🔢 Calculators</a>
+  </nav>
 </div>
 </header>
-<nav><div class="nav-inner"><a href="/nutrition-guide/" class="active">Home</a>
-<a href="/nutrition-guide/recipes/">Recipes</a>
-<a href="/nutrition-guide/nutrition/">Nutrition</a>
-<a href="/nutrition-guide/storage/">Storage</a>
-<a href="/nutrition-guide/tools/">Tools</a>
-</div></nav>
-<section class="hero">
-  <h1>🥗 Your Complete Nutrition & Recipe Guide</h1>
-  <p>Evidence-based nutrition facts, delicious healthy recipes, and expert food storage guides — everything you need for a healthier lifestyle.</p>
-  <div class="hero-btns">
-    <a href="/nutrition-guide/recipes/" class="btn btn-primary">Browse Recipes</a>
-    <a href="/nutrition-guide/nutrition/" class="btn btn-outline">Nutrition Facts</a>
-    <a href="/nutrition-guide/tools/" class="btn btn-outline">Free Calculators</a>
-  </div>
-</section>
 
+<div class="hero">
+  <div class="hero-badge">🥗 Free Nutrition Resources</div>
+  <h1>Your Complete Guide to<br><span style="color:#E94560">Healthy Eating & Nutrition</span></h1>
+  <p>Recipes, nutrition facts, food storage guides, and free calculators — everything you need to eat healthier.</p>
+  <a href="https://nicolceng.github.io/nutrition-guide/tools/" style="display:inline-block;background:#E94560;color:#fff;padding:13px 30px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;margin-right:10px">Try Our Calculators →</a>
+  <a href="https://nicolceng.github.io/nutrition-guide/recipes/" style="display:inline-block;background:rgba(255,255,255,.15);color:#fff;padding:13px 30px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none">Browse Recipes</a>
+</div>
 <main>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:2rem 0;text-align:center;">
-    <div style="background:#e8f4fd;border-radius:10px;padding:1.5rem;">
-      <div style="font-size:2rem">🍽️</div>
-      <div style="font-size:1.8rem;font-weight:800;color:#0F3460">50+</div>
-      <div style="color:#718096">Healthy Recipes</div>
-    </div>
-    <div style="background:#e8f8f4;border-radius:10px;padding:1.5rem;">
-      <div style="font-size:2rem">📊</div>
-      <div style="font-size:1.8rem;font-weight:800;color:#0F3460">80+</div>
-      <div style="color:#718096">Nutrition Facts</div>
-    </div>
-    <div style="background:#fef3e8;border-radius:10px;padding:1.5rem;">
-      <div style="font-size:2rem">❄️</div>
-      <div style="font-size:1.8rem;font-weight:800;color:#0F3460">40+</div>
-      <div style="color:#718096">Storage Guides</div>
-    </div>
-    <div style="background:#fde8ec;border-radius:10px;padding:1.5rem;">
-      <div style="font-size:2rem">🧮</div>
-      <div style="font-size:1.8rem;font-weight:800;color:#0F3460">Free</div>
-      <div style="color:#718096">Macro Calculator</div>
+  <div class="ad-unit"><!-- Google AdSense Ad Unit - 728x90 --></div>
+
+  <h2 class="section-title">Featured Recipes</h2>
+  <p class="section-sub">High-protein, nutritious meals ready in 30 minutes or less</p>
+  <div class="grid"><a href="https://nicolceng.github.io/nutrition-guide/recipes/high-protein-chicken-meal-prep/" class="card">
+  <div class="card-img">🍗</div>
+  <div class="card-body">
+    <div class="card-tag">Meal Prep</div>
+    <div class="card-title">High-Protein Chicken Meal Prep</div>
+    <div class="card-meta">
+      <span>⏱️ 35 min</span>
+      <span>🔥 420 kcal</span>
+      <span>💪 48g protein</span>
     </div>
   </div>
-
-  <div class="ad-unit"></div>
-
-  <div class="section">
-    <div class="section-header">
-      <h2 class="section-title">Featured Recipes</h2>
-      <a href="/nutrition-guide/recipes/" class="view-all">View all →</a>
-    </div>
-    <div class="cards-grid">
-        <a href="/nutrition-guide/recipes/chicken-breast-meal-prep.html" class="card-link">
-          <div class="card">
-            <div class="card-img">🍗</div>
-            <div class="card-body">
-              <div class="card-category">Recipe</div>
-              <h3>Chicken Breast Meal Prep</h3>
-              <p>Perfect high-protein meal prep chicken breast with herbs and spices. Great for w...</p>
-              <div class="card-meta">
-                <span>⏱ 45 min</span>
-                <span>💪 52g protein</span>
-                <span>🔥 285 cal</span>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="/nutrition-guide/recipes/greek-yogurt-parfait.html" class="card-link">
-          <div class="card">
-            <div class="card-img">🫙</div>
-            <div class="card-body">
-              <div class="card-category">Recipe</div>
-              <h3>Greek Yogurt Parfait</h3>
-              <p>Creamy Greek yogurt layered with fresh berries, granola, and honey for a protein...</p>
-              <div class="card-meta">
-                <span>⏱ 10 min</span>
-                <span>💪 22g protein</span>
-                <span>🔥 320 cal</span>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="/nutrition-guide/recipes/overnight-oats.html" class="card-link">
-          <div class="card">
-            <div class="card-img">🌙</div>
-            <div class="card-body">
-              <div class="card-category">Recipe</div>
-              <h3>Overnight Oats</h3>
-              <p>Prep these creamy overnight oats in 5 minutes the night before for a nutritious ...</p>
-              <div class="card-meta">
-                <span>⏱ 5 min</span>
-                <span>💪 15g protein</span>
-                <span>🔥 380 cal</span>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="/nutrition-guide/recipes/tuna-avocado-salad.html" class="card-link">
-          <div class="card">
-            <div class="card-img">🥑</div>
-            <div class="card-body">
-              <div class="card-category">Recipe</div>
-              <h3>Tuna Avocado Salad</h3>
-              <p>Quick and nutritious tuna avocado salad with lemon and herbs — perfect for lunch...</p>
-              <div class="card-meta">
-                <span>⏱ 10 min</span>
-                <span>💪 28g protein</span>
-                <span>🔥 290 cal</span>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="/nutrition-guide/recipes/egg-white-omelette.html" class="card-link">
-          <div class="card">
-            <div class="card-img">🍳</div>
-            <div class="card-body">
-              <div class="card-category">Recipe</div>
-              <h3>Egg White Omelette</h3>
-              <p>Light and fluffy egg white omelette packed with vegetables — a low-calorie, high...</p>
-              <div class="card-meta">
-                <span>⏱ 15 min</span>
-                <span>💪 26g protein</span>
-                <span>🔥 180 cal</span>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="/nutrition-guide/recipes/turkey-meatballs.html" class="card-link">
-          <div class="card">
-            <div class="card-img">🫕</div>
-            <div class="card-body">
-              <div class="card-category">Recipe</div>
-              <h3>Turkey Meatballs</h3>
-              <p>Lean turkey meatballs seasoned with Italian herbs — great for meal prep, pasta, ...</p>
-              <div class="card-meta">
-                <span>⏱ 35 min</span>
-                <span>💪 28g protein</span>
-                <span>🔥 240 cal</span>
-              </div>
-            </div>
-          </div>
-        </a></div>
-  </div>
-
-  <div class="ad-unit"></div>
-
-  <div class="section">
-    <div class="section-header">
-      <h2 class="section-title">Nutrition Facts</h2>
-      <a href="/nutrition-guide/nutrition/" class="view-all">View all →</a>
-    </div>
-    <div class="cards-grid">
-        <a href="/nutrition-guide/nutrition/chicken-breast.html" class="card-link">
-          <div class="card">
-            <div class="card-img" style="background:linear-gradient(135deg,#0F9B8E,#0F3460)">🍗</div>
-            <div class="card-body">
-              <div class="card-category">Nutrition Facts</div>
-              <h3>Chicken Breast</h3>
-              <p>One of the best sources of lean protein available....</p>
-              <div class="card-meta">
-                <span>🔥 165 cal</span>
-                <span>💪 31g protein</span>
-                <span>📊 per 100g cooked</span>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="/nutrition-guide/nutrition/salmon.html" class="card-link">
-          <div class="card">
-            <div class="card-img" style="background:linear-gradient(135deg,#0F9B8E,#0F3460)">🐟</div>
-            <div class="card-body">
-              <div class="card-category">Nutrition Facts</div>
-              <h3>Salmon</h3>
-              <p>Exceptional source of omega-3 fatty acids and complete protein....</p>
-              <div class="card-meta">
-                <span>🔥 208 cal</span>
-                <span>💪 28g protein</span>
-                <span>📊 per 100g cooked</span>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="/nutrition-guide/nutrition/tuna.html" class="card-link">
-          <div class="card">
-            <div class="card-img" style="background:linear-gradient(135deg,#0F9B8E,#0F3460)">🐠</div>
-            <div class="card-body">
-              <div class="card-category">Nutrition Facts</div>
-              <h3>Tuna</h3>
-              <p>Budget-friendly protein powerhouse with very low fat content....</p>
-              <div class="card-meta">
-                <span>🔥 116 cal</span>
-                <span>💪 26g protein</span>
-                <span>📊 per 100g (canned in water)</span>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="/nutrition-guide/nutrition/eggs.html" class="card-link">
-          <div class="card">
-            <div class="card-img" style="background:linear-gradient(135deg,#0F9B8E,#0F3460)">🥚</div>
-            <div class="card-body">
-              <div class="card-category">Nutrition Facts</div>
-              <h3>Eggs</h3>
-              <p>Nature's multivitamin — eggs contain almost every nutrient you need....</p>
-              <div class="card-meta">
-                <span>🔥 78 cal</span>
-                <span>💪 6g protein</span>
-                <span>📊 per 1 large egg</span>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="/nutrition-guide/nutrition/greek-yogurt.html" class="card-link">
-          <div class="card">
-            <div class="card-img" style="background:linear-gradient(135deg,#0F9B8E,#0F3460)">🫙</div>
-            <div class="card-body">
-              <div class="card-category">Nutrition Facts</div>
-              <h3>Greek Yogurt</h3>
-              <p>Strained yogurt with double the protein of regular yogurt....</p>
-              <div class="card-meta">
-                <span>🔥 100 cal</span>
-                <span>💪 17g protein</span>
-                <span>📊 per 170g (6 oz)</span>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="/nutrition-guide/nutrition/cottage-cheese.html" class="card-link">
-          <div class="card">
-            <div class="card-img" style="background:linear-gradient(135deg,#0F9B8E,#0F3460)">🥛</div>
-            <div class="card-body">
-              <div class="card-category">Nutrition Facts</div>
-              <h3>Cottage Cheese</h3>
-              <p>Slow-digesting casein protein makes this ideal for muscle recovery....</p>
-              <div class="card-meta">
-                <span>🔥 206 cal</span>
-                <span>💪 28g protein</span>
-                <span>📊 per 1 cup (226g)</span>
-              </div>
-            </div>
-          </div>
-        </a></div>
-  </div>
-
-  <div class="section" style="background:linear-gradient(135deg,#0F3460,#16213E);border-radius:16px;padding:2.5rem;text-align:center;color:white;">
-    <h2 style="font-size:1.8rem;margin-bottom:1rem;">🧮 Free TDEE & Macro Calculator</h2>
-    <p style="opacity:0.85;margin-bottom:1.5rem;">Find out exactly how many calories and macros you need to reach your goals.</p>
-    <a href="/nutrition-guide/tools/" class="btn btn-primary">Calculate My Macros →</a>
-  </div>
-
-  <div class="ad-unit"></div>
-
-  <div class="section">
-    <h2 class="section-title">Food Storage Guides</h2>
-    <p style="margin:1rem 0;color:#718096;">Stop throwing away food! Learn exactly how long every food lasts in fridge, freezer, and pantry.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:1.5rem;">
-      <a href="/nutrition-guide/storage/chicken-raw.html" style="background:white;border:1px solid #e2e8f0;border-radius:10px;padding:1rem;text-align:center;color:inherit;transition:all .2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
-        <div style="font-size:2rem;margin-bottom:.5rem">🍗</div>
-        <div style="font-weight:600;font-size:.9rem;color:#0F3460">Chicken (Raw)</div>
-        <div style="font-size:.8rem;color:#718096;margin-top:.3rem">Fridge: 1-2 days</div>
-      </a>
-      <a href="/nutrition-guide/storage/chicken-cooked.html" style="background:white;border:1px solid #e2e8f0;border-radius:10px;padding:1rem;text-align:center;color:inherit;transition:all .2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
-        <div style="font-size:2rem;margin-bottom:.5rem">🍗</div>
-        <div style="font-weight:600;font-size:.9rem;color:#0F3460">Chicken (Cooked)</div>
-        <div style="font-size:.8rem;color:#718096;margin-top:.3rem">Fridge: 3-4 days</div>
-      </a>
-      <a href="/nutrition-guide/storage/beef-raw.html" style="background:white;border:1px solid #e2e8f0;border-radius:10px;padding:1rem;text-align:center;color:inherit;transition:all .2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
-        <div style="font-size:2rem;margin-bottom:.5rem">🥩</div>
-        <div style="font-weight:600;font-size:.9rem;color:#0F3460">Beef (Raw)</div>
-        <div style="font-size:.8rem;color:#718096;margin-top:.3rem">Fridge: 3-5 days</div>
-      </a>
-      <a href="/nutrition-guide/storage/beef-cooked.html" style="background:white;border:1px solid #e2e8f0;border-radius:10px;padding:1rem;text-align:center;color:inherit;transition:all .2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
-        <div style="font-size:2rem;margin-bottom:.5rem">🥩</div>
-        <div style="font-weight:600;font-size:.9rem;color:#0F3460">Beef (Cooked)</div>
-        <div style="font-size:.8rem;color:#718096;margin-top:.3rem">Fridge: 3-4 days</div>
-      </a>
-      <a href="/nutrition-guide/storage/fish-raw.html" style="background:white;border:1px solid #e2e8f0;border-radius:10px;padding:1rem;text-align:center;color:inherit;transition:all .2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
-        <div style="font-size:2rem;margin-bottom:.5rem">🐟</div>
-        <div style="font-weight:600;font-size:.9rem;color:#0F3460">Fish (Raw)</div>
-        <div style="font-size:.8rem;color:#718096;margin-top:.3rem">Fridge: 1-2 days</div>
-      </a>
-      <a href="/nutrition-guide/storage/fish-cooked.html" style="background:white;border:1px solid #e2e8f0;border-radius:10px;padding:1rem;text-align:center;color:inherit;transition:all .2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
-        <div style="font-size:2rem;margin-bottom:.5rem">🐟</div>
-        <div style="font-weight:600;font-size:.9rem;color:#0F3460">Fish (Cooked)</div>
-        <div style="font-size:.8rem;color:#718096;margin-top:.3rem">Fridge: 3-4 days</div>
-      </a>
-      <a href="/nutrition-guide/storage/eggs.html" style="background:white;border:1px solid #e2e8f0;border-radius:10px;padding:1rem;text-align:center;color:inherit;transition:all .2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
-        <div style="font-size:2rem;margin-bottom:.5rem">🥚</div>
-        <div style="font-weight:600;font-size:.9rem;color:#0F3460">Eggs</div>
-        <div style="font-size:.8rem;color:#718096;margin-top:.3rem">Fridge: 35-45 days</div>
-      </a>
-      <a href="/nutrition-guide/storage/milk.html" style="background:white;border:1px solid #e2e8f0;border-radius:10px;padding:1rem;text-align:center;color:inherit;transition:all .2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
-        <div style="font-size:2rem;margin-bottom:.5rem">🥛</div>
-        <div style="font-weight:600;font-size:.9rem;color:#0F3460">Milk</div>
-        <div style="font-size:.8rem;color:#718096;margin-top:.3rem">Fridge: 7 days</div>
-      </a>
-    </div>
-    <div style="text-align:center;margin-top:1.5rem;">
-      <a href="/nutrition-guide/storage/" class="btn btn-primary">View All Storage Guides →</a>
+</a><a href="https://nicolceng.github.io/nutrition-guide/recipes/greek-yogurt-protein-parfait/" class="card">
+  <div class="card-img">🫙</div>
+  <div class="card-body">
+    <div class="card-tag">Breakfast</div>
+    <div class="card-title">Greek Yogurt Protein Parfait</div>
+    <div class="card-meta">
+      <span>⏱️ 5 min</span>
+      <span>🔥 320 kcal</span>
+      <span>💪 28g protein</span>
     </div>
   </div>
-
-  <!-- AMAZON_AFFILIATE_LINK -->
-  <div class="section" style="background:#fff8e6;border:1px solid #ffd96b;border-radius:12px;padding:1.5rem;">
-    <h3 style="color:#744210;margin-bottom:.5rem;">🛒 Recommended Products</h3>
-    <p style="color:#744210;font-size:.9rem;">As an Amazon Associate, we may earn from qualifying purchases. <em>Products we actually recommend for healthy eating.</em></p>
+</a><a href="https://nicolceng.github.io/nutrition-guide/recipes/overnight-oats-high-protein/" class="card">
+  <div class="card-img">🥣</div>
+  <div class="card-body">
+    <div class="card-tag">Breakfast</div>
+    <div class="card-title">High-Protein Overnight Oats</div>
+    <div class="card-meta">
+      <span>⏱️ 5 min</span>
+      <span>🔥 380 kcal</span>
+      <span>💪 30g protein</span>
+    </div>
   </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/recipes/tuna-avocado-salad/" class="card">
+  <div class="card-img">🥑</div>
+  <div class="card-body">
+    <div class="card-tag">Lunch</div>
+    <div class="card-title">Tuna Avocado Salad</div>
+    <div class="card-meta">
+      <span>⏱️ 10 min</span>
+      <span>🔥 350 kcal</span>
+      <span>💪 36g protein</span>
+    </div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/recipes/salmon-quinoa-bowl/" class="card">
+  <div class="card-img">🐟</div>
+  <div class="card-body">
+    <div class="card-tag">Dinner</div>
+    <div class="card-title">Salmon & Quinoa Power Bowl</div>
+    <div class="card-meta">
+      <span>⏱️ 30 min</span>
+      <span>🔥 510 kcal</span>
+      <span>💪 44g protein</span>
+    </div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/recipes/turkey-meatballs/" class="card">
+  <div class="card-img">🍝</div>
+  <div class="card-body">
+    <div class="card-tag">Dinner</div>
+    <div class="card-title">Lean Turkey Meatballs</div>
+    <div class="card-meta">
+      <span>⏱️ 40 min</span>
+      <span>🔥 380 kcal</span>
+      <span>💪 42g protein</span>
+    </div>
+  </div>
+</a></div>
+  <p style="margin-bottom:40px"><a href="https://nicolceng.github.io/nutrition-guide/recipes/" style="color:#E94560;font-weight:700;font-size:15px">View all recipes →</a></p>
+
+  <h2 class="section-title">Nutrition Facts</h2>
+  <p class="section-sub">Detailed nutritional information for hundreds of foods</p>
+  <div class="grid"><a href="https://nicolceng.github.io/nutrition-guide/nutrition/chicken-breast/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#0F3460)">🍗</div>
+  <div class="card-body">
+    <div class="card-tag">Protein</div>
+    <div class="card-title">Chicken Breast — Nutrition Facts</div>
+    <div class="card-meta">
+      <span>🔥 165 kcal</span>
+      <span>💪 31g protein</span>
+    </div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/nutrition/salmon/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#0F3460)">🐟</div>
+  <div class="card-body">
+    <div class="card-tag">Fish</div>
+    <div class="card-title">Salmon — Nutrition Facts</div>
+    <div class="card-meta">
+      <span>🔥 208 kcal</span>
+      <span>💪 20g protein</span>
+    </div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/nutrition/eggs/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#0F3460)">🥚</div>
+  <div class="card-body">
+    <div class="card-tag">Protein</div>
+    <div class="card-title">Eggs (Whole) — Nutrition Facts</div>
+    <div class="card-meta">
+      <span>🔥 155 kcal</span>
+      <span>💪 13g protein</span>
+    </div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/nutrition/greek-yogurt/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#0F3460)">🫙</div>
+  <div class="card-body">
+    <div class="card-tag">Dairy</div>
+    <div class="card-title">Greek Yogurt — Nutrition Facts</div>
+    <div class="card-meta">
+      <span>🔥 97 kcal</span>
+      <span>💪 10g protein</span>
+    </div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/nutrition/avocado/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#0F3460)">🥑</div>
+  <div class="card-body">
+    <div class="card-tag">Fruit</div>
+    <div class="card-title">Avocado — Nutrition Facts</div>
+    <div class="card-meta">
+      <span>🔥 160 kcal</span>
+      <span>💪 2g protein</span>
+    </div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/nutrition/sweet-potato/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#0F3460)">🍠</div>
+  <div class="card-body">
+    <div class="card-tag">Vegetable</div>
+    <div class="card-title">Sweet Potato — Nutrition Facts</div>
+    <div class="card-meta">
+      <span>🔥 86 kcal</span>
+      <span>💪 1.6g protein</span>
+    </div>
+  </div>
+</a></div>
+  <p style="margin-bottom:40px"><a href="https://nicolceng.github.io/nutrition-guide/nutrition/" style="color:#E94560;font-weight:700;font-size:15px">View all nutrition facts →</a></p>
+
+  <div style="background:linear-gradient(135deg,#0F3460,#E94560);border-radius:16px;padding:36px;text-align:center;color:#fff;margin-bottom:40px">
+    <h2 style="font-size:28px;font-weight:800;margin-bottom:10px">Free TDEE & Macro Calculator</h2>
+    <p style="opacity:.85;margin-bottom:20px;font-size:16px">Find out exactly how many calories and macros you need every day</p>
+    <a href="https://nicolceng.github.io/nutrition-guide/tools/" style="background:#fff;color:#0F3460;padding:12px 28px;border-radius:8px;font-weight:800;font-size:16px;text-decoration:none">Calculate Now →</a>
+  </div>
+
+  <h2 class="section-title">Food Storage Guide</h2>
+  <p class="section-sub">How long does your food last? Fridge, freezer, and pantry times for every food.</p>
+  <div class="grid">
+    <a href="https://nicolceng.github.io/nutrition-guide/storage/raw-chicken/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🍗</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Raw Chicken Last?</div>
+    <div class="card-meta"><span>❄️ Fridge: 1-2 days</span></div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/cooked-chicken/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🍗</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Cooked Chicken Last?</div>
+    <div class="card-meta"><span>❄️ Fridge: 3-4 days</span></div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/raw-salmon/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🐟</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Raw Salmon Last?</div>
+    <div class="card-meta"><span>❄️ Fridge: 1-2 days</span></div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/eggs/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🥚</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Eggs Last?</div>
+    <div class="card-meta"><span>❄️ Fridge: 3-5 weeks</span></div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/avocado/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🥑</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Avocados Last?</div>
+    <div class="card-meta"><span>❄️ Fridge: 3-5 days (ripe)</span></div>
+  </div>
+</a><a href="https://nicolceng.github.io/nutrition-guide/storage/milk/" class="card">
+  <div class="card-img" style="background:linear-gradient(135deg,#16213E,#1a3a2a)">🥛</div>
+  <div class="card-body">
+    <div class="card-tag">Food Storage</div>
+    <div class="card-title">How Long Does Milk Last?</div>
+    <div class="card-meta"><span>❄️ Fridge: 5-7 days after opening</span></div>
+  </div>
+</a>
+  </div>
+  <p><a href="https://nicolceng.github.io/nutrition-guide/storage/" style="color:#E94560;font-weight:700;font-size:15px">View all storage guides →</a></p>
 </main>
 <footer>
-<div class="footer-grid">
-  <div class="footer-col">
-    <h4>🥗 NutriGuide</h4>
-    <p style="font-size:0.85rem;">Your trusted source for nutrition facts, healthy recipes, and food storage guides.</p>
-  </div>
-  <div class="footer-col">
-    <h4>Recipes</h4>
-    <ul>
-      <li><a href="/nutrition-guide/recipes/">All Recipes</a></li>
-      <li><a href="/nutrition-guide/recipes/chicken-breast-meal-prep.html">Meal Prep</a></li>
-      <li><a href="/nutrition-guide/recipes/overnight-oats.html">Breakfast</a></li>
-      <li><a href="/nutrition-guide/recipes/protein-smoothie.html">Smoothies</a></li>
-    </ul>
-  </div>
-  <div class="footer-col">
-    <h4>Nutrition</h4>
-    <ul>
-      <li><a href="/nutrition-guide/nutrition/">All Foods</a></li>
-      <li><a href="/nutrition-guide/nutrition/chicken-breast.html">Chicken Breast</a></li>
-      <li><a href="/nutrition-guide/nutrition/salmon.html">Salmon</a></li>
-      <li><a href="/nutrition-guide/nutrition/eggs.html">Eggs</a></li>
-    </ul>
-  </div>
-  <div class="footer-col">
-    <h4>Tools</h4>
-    <ul>
-      <li><a href="/nutrition-guide/tools/">TDEE Calculator</a></li>
-      <li><a href="/nutrition-guide/tools/">Macro Calculator</a></li>
-      <li><a href="/nutrition-guide/storage/">Food Storage Guide</a></li>
-    </ul>
-  </div>
-</div>
-<div class="footer-bottom">
-  <p>&copy; 2025 NutriGuide. All rights reserved.</p>
-  <p class="footer-disclaimer">This site is for informational purposes only. Always consult a registered dietitian for personalized advice. We may earn commissions from affiliate links.</p>
-</div>
+  <p>© 2026 NutritionGuide.pro · <a href="https://nicolceng.github.io/nutrition-guide/">Home</a> · <a href="https://nicolceng.github.io/nutrition-guide/recipes/">Recipes</a> · <a href="https://nicolceng.github.io/nutrition-guide/nutrition/">Nutrition Facts</a> · <a href="https://nicolceng.github.io/nutrition-guide/storage/">Food Storage</a> · <a href="https://nicolceng.github.io/nutrition-guide/tools/">Calculators</a></p>
+  <p style="margin-top:8px;font-size:11px">Nutritional information is for educational purposes only. Always consult a healthcare professional for medical advice.</p>
 </footer>
 </body></html>

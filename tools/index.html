@@ -2,236 +2,204 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free TDEE Calculator & Macro Calculator | NutriGuide</title>
-<meta name="description" content="Calculate your Total Daily Energy Expenditure (TDEE) and optimal macros for free. Find out how many calories and macros you need to lose weight, build muscle, or maintain.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free TDEE & Macro Calculator — Find Your Daily Calorie Needs</title>
+<meta name="description" content="Calculate your TDEE (Total Daily Energy Expenditure) and optimal macros for free. Find exactly how many calories and macros you need to lose fat or build muscle.">
 <link rel="canonical" href="https://nicolceng.github.io/nutrition-guide/tools/">
-<meta property="og:title" content="Free TDEE Calculator & Macro Calculator | NutriGuide">
-<meta property="og:description" content="Calculate your Total Daily Energy Expenditure (TDEE) and optimal macros for free. Find out how many calories and macros you need to lose weight, build muscle, or maintain.">
-<meta property="og:url" content="https://nicolceng.github.io/nutrition-guide/tools/">
+<meta property="og:title" content="Free TDEE & Macro Calculator — Find Your Daily Calorie Needs">
+<meta property="og:description" content="Calculate your TDEE (Total Daily Energy Expenditure) and optimal macros for free. Find exactly how many calories and macros you need to lose fat or build muscle.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/nutrition-guide/assets/style.css">
-<!-- Google AdSense -->
-<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "TDEE & Macro Calculator",
-  "description": "Free TDEE calculator and macro calculator to determine your daily calorie needs and optimal macros for your fitness goals.",
-  "url": "https://nicolceng.github.io/nutrition-guide/tools/",
-  "applicationCategory": "HealthApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}</script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#222;background:#f8f9fa}
+header{background:#0F3460;color:#fff;padding:0}
+.header-inner{max-width:1100px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.logo{font-size:22px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-0.5px}
+.logo span{color:#E94560}
+nav a{color:#cdd;text-decoration:none;margin-left:18px;font-size:14px;font-weight:500}
+nav a:hover{color:#E94560}
+.hero{background:linear-gradient(135deg,#0F3460,#16213E);color:#fff;padding:60px 20px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,52px);font-weight:800;margin-bottom:14px;line-height:1.15}
+.hero p{font-size:18px;opacity:.8;max-width:600px;margin:0 auto 28px}
+.hero-badge{display:inline-block;background:rgba(233,69,96,.2);border:1px solid #E94560;color:#fff;padding:6px 18px;border-radius:20px;font-size:13px;margin-bottom:16px}
+main{max-width:1100px;margin:0 auto;padding:40px 20px}
+.section-title{font-size:26px;font-weight:800;margin-bottom:6px;color:#0F3460}
+.section-sub{color:#666;margin-bottom:28px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-bottom:40px}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);overflow:hidden;transition:transform .18s,box-shadow .18s;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 24px rgba(0,0,0,.13)}
+.card-img{background:linear-gradient(135deg,#0F3460,#E94560);height:120px;display:flex;align-items:center;justify-content:center;font-size:52px}
+.card-body{padding:16px;flex:1}
+.card-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#E94560;margin-bottom:6px}
+.card-title{font-size:16px;font-weight:700;margin-bottom:6px;line-height:1.35}
+.card-meta{font-size:12px;color:#888;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:#e8f4fd;color:#0F3460;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:600}
+.badge.red{background:#fde8ec;color:#E94560}
+.badge.green{background:#e8fdf0;color:#1a7a3c}
+article.content{max-width:780px}
+article h1{font-size:clamp(26px,4vw,42px);font-weight:800;color:#0F3460;margin-bottom:12px;line-height:1.2}
+article .meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;color:#666;font-size:14px;align-items:center}
+article .meta span{display:flex;align-items:center;gap:4px}
+.nutrition-box{background:#0F3460;color:#fff;border-radius:12px;padding:24px;margin:28px 0}
+.nutrition-box h3{font-size:18px;margin-bottom:16px;font-weight:700}
+.nutrition-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.nutrition-item{background:rgba(255,255,255,.1);border-radius:8px;padding:12px;text-align:center}
+.nutrition-item .val{font-size:22px;font-weight:800;color:#E94560}
+.nutrition-item .lbl{font-size:11px;opacity:.8;margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
+.ingredients{background:#f0f7ff;border-radius:10px;padding:20px 24px;margin:20px 0}
+.ingredients h3{font-size:17px;font-weight:700;margin-bottom:12px;color:#0F3460}
+.ingredients ul{list-style:none;padding:0}
+.ingredients li{padding:5px 0;border-bottom:1px solid #dce8f5;font-size:15px}
+.ingredients li:last-child{border:none}
+.ingredients li::before{content:"•";color:#E94560;font-weight:700;margin-right:8px}
+.steps{counter-reset:step}
+.step{display:flex;gap:16px;margin-bottom:18px;padding:16px;background:#fff;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.step-num{background:#0F3460;color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+.step-text{font-size:15px;line-height:1.6;padding-top:4px}
+.storage-table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.07)}
+.storage-table th{background:#0F3460;color:#fff;padding:12px 16px;text-align:left;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.storage-table td{padding:12px 16px;border-bottom:1px solid #eee;font-size:14px}
+.storage-table tr:last-child td{border:none}
+.storage-table tr:nth-child(even) td{background:#f8f9fa}
+.good{color:#1a7a3c;font-weight:700}
+.warn{color:#b85c00;font-weight:700}
+.table-wrap{overflow-x:auto}
+.tool-box{background:#fff;border-radius:12px;padding:28px;box-shadow:0 2px 16px rgba(0,0,0,.08);margin-bottom:28px}
+.tool-box h2{font-size:22px;font-weight:800;margin-bottom:18px;color:#0F3460}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:#555;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.form-group input,select{width:100%;padding:10px 14px;border:2px solid #e0e0e0;border-radius:8px;font-size:15px;transition:border-color .15s}
+.form-group input:focus,select:focus{outline:none;border-color:#0F3460}
+.calc-btn{background:#E94560;color:#fff;border:none;padding:13px 32px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;transition:background .15s}
+.calc-btn:hover{background:#c73250}
+.results{display:none;background:#f0f7ff;border-radius:10px;padding:20px;margin-top:18px}
+.results.show{display:block}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.result-item{background:#fff;border-radius:8px;padding:14px;text-align:center;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.result-item .num{font-size:26px;font-weight:800;color:#0F3460}
+.result-item .unit{font-size:13px;color:#888;margin-top:2px}
+.ad-unit{background:#f8f9fa;border:1px dashed #ccc;border-radius:6px;padding:20px;text-align:center;color:#aaa;font-size:12px;margin:24px 0}
+.related{margin-top:40px}
+.related h3{font-size:20px;font-weight:700;color:#0F3460;margin-bottom:16px}
+footer{background:#16213E;color:#aaa;text-align:center;padding:32px 20px;margin-top:60px;font-size:13px}
+footer a{color:#ccc;margin:0 10px}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}.hero{padding:40px 16px}main{padding:24px 16px}}
+</style>
 </head>
 <body>
 <header>
 <div class="header-inner">
-  <a href="/nutrition-guide/" class="logo">🥗 Nutri<span>Guide</span></a>
-  <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;">Your trusted nutrition resource</p>
+  <a href="https://nicolceng.github.io/nutrition-guide/" class="logo">Nutrition<span>Guide</span>.pro</a>
+  <nav>
+    <a href="https://nicolceng.github.io/nutrition-guide/recipes/">🥗 Recipes</a>
+    <a href="https://nicolceng.github.io/nutrition-guide/nutrition/">📊 Nutrition</a>
+    <a href="https://nicolceng.github.io/nutrition-guide/storage/">🧊 Food Storage</a>
+    <a href="https://nicolceng.github.io/nutrition-guide/tools/">🔢 Calculators</a>
+  </nav>
 </div>
 </header>
-<nav><div class="nav-inner"><a href="/nutrition-guide/">Home</a>
-<a href="/nutrition-guide/recipes/">Recipes</a>
-<a href="/nutrition-guide/nutrition/">Nutrition</a>
-<a href="/nutrition-guide/storage/">Storage</a>
-<a href="/nutrition-guide/tools/" class="active">Tools</a>
-</div></nav><div class="breadcrumb"><a href="/nutrition-guide/">Home</a> › Nutrition Tools</div>
+
+<div class="hero" style="padding:40px 20px">
+  <h1>Free Nutrition Calculators</h1>
+  <p>Calculate your daily calorie needs and optimal macros in seconds</p>
+</div>
 <main>
-  <div style="text-align:center;padding:2rem 0 1rem;">
-    <h1 style="font-size:2rem;color:#0F3460">🧮 Free TDEE & Macro Calculator</h1>
-    <p style="color:#718096">Calculate your Total Daily Energy Expenditure and find your ideal macros for your fitness goals.</p>
+<div class="ad-unit"><!-- Google AdSense --></div>
+<div class="tool-box">
+  <h2>🔥 TDEE Calculator — Daily Calorie Needs</h2>
+  <p style="color:#666;margin-bottom:20px;font-size:15px">Your Total Daily Energy Expenditure (TDEE) is how many calories your body burns per day. This is the most important number in any nutrition plan.</p>
+  <div class="form-row">
+    <div class="form-group"><label>Age</label><input type="number" id="age" placeholder="e.g. 30" min="15" max="90"></div>
+    <div class="form-group"><label>Gender</label><select id="gender"><option value="male">Male</option><option value="female">Female</option></select></div>
   </div>
+  <div class="form-row">
+    <div class="form-group"><label>Weight (kg)</label><input type="number" id="weight" placeholder="e.g. 75" min="30" max="250"></div>
+    <div class="form-group"><label>Height (cm)</label><input type="number" id="height" placeholder="e.g. 175" min="120" max="250"></div>
+  </div>
+  <div class="form-group" style="margin-bottom:18px"><label>Activity Level</label>
+    <select id="activity">
+      <option value="1.2">Sedentary (desk job, little exercise)</option>
+      <option value="1.375">Lightly active (light exercise 1-3 days/week)</option>
+      <option value="1.55" selected>Moderately active (moderate exercise 3-5 days/week)</option>
+      <option value="1.725">Very active (hard exercise 6-7 days/week)</option>
+      <option value="1.9">Extremely active (physical job + hard training)</option>
+    </select>
+  </div>
+  <button class="calc-btn" onclick="calcTDEE()">Calculate My TDEE →</button>
+  <div class="results" id="tdee-result">
+    <h3 style="font-weight:700;margin-bottom:4px">Your Results</h3>
+    <div class="results-grid">
+      <div class="result-item"><div class="num" id="r-tdee">—</div><div class="unit">Maintenance calories</div></div>
+      <div class="result-item"><div class="num" id="r-cut">—</div><div class="unit">Cutting (lose fat)</div></div>
+      <div class="result-item"><div class="num" id="r-bulk">—</div><div class="unit">Bulking (gain muscle)</div></div>
+      <div class="result-item"><div class="num" id="r-bmr">—</div><div class="unit">BMR (at rest)</div></div>
+    </div>
+  </div>
+</div>
 
-  <div class="ad-unit"></div>
-
-  <div class="calculator">
-    <h2>Step 1: Your Stats</h2>
-    <div class="form-group">
-      <label>Sex</label>
-      <select id="sex">
-        <option value="male">Male</option>
-        <option value="female">Female</option>
+<div class="tool-box">
+  <h2>🥩 Macro Calculator</h2>
+  <p style="color:#666;margin-bottom:20px;font-size:15px">Find your ideal protein, carbohydrate, and fat targets based on your daily calories and goal.</p>
+  <div class="form-row">
+    <div class="form-group"><label>Daily Calories</label><input type="number" id="m-kcal" placeholder="e.g. 2000" min="1000" max="5000"></div>
+    <div class="form-group"><label>Goal</label>
+      <select id="m-goal">
+        <option value="maintain">Maintain weight</option>
+        <option value="lose">Lose fat (cut)</option>
+        <option value="gain">Gain muscle (bulk)</option>
       </select>
     </div>
-    <div class="form-group">
-      <label>Age (years)</label>
-      <input type="number" id="age" placeholder="e.g. 28" min="15" max="80">
-    </div>
-    <div class="form-group">
-      <label>Weight (lbs)</label>
-      <input type="number" id="weight" placeholder="e.g. 165">
-    </div>
-    <div class="form-group">
-      <label>Height (inches)</label>
-      <input type="number" id="height" placeholder="e.g. 70 (5'10&quot;)">
-    </div>
-    <div class="form-group">
-      <label>Activity Level</label>
-      <select id="activity">
-        <option value="1.2">Sedentary (desk job, little/no exercise)</option>
-        <option value="1.375">Lightly Active (light exercise 1-3x/week)</option>
-        <option value="1.55" selected>Moderately Active (moderate exercise 3-5x/week)</option>
-        <option value="1.725">Very Active (hard exercise 6-7x/week)</option>
-        <option value="1.9">Extra Active (physical job or 2x daily training)</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Goal</label>
-      <select id="goal">
-        <option value="cut">Lose Weight (cut 20% calories)</option>
-        <option value="maintain" selected>Maintain Weight</option>
-        <option value="bulk">Build Muscle (add 15% calories)</option>
-      </select>
-    </div>
-    <button class="btn btn-primary" onclick="calculate()" style="width:100%;font-size:1.1rem">Calculate My Macros →</button>
-
-    <div id="results" class="result-box">
-      <div class="result-label">Your Daily Calorie Target</div>
-      <div class="result-main" id="calories">—</div>
-      <div class="result-label" style="margin-top:.25rem">calories per day</div>
-      <div style="margin-top:1rem;opacity:.8;font-size:.85rem">TDEE: <span id="tdee">—</span> cal/day</div>
-      <div class="macro-grid" style="margin-top:1.5rem">
-        <div class="macro-item">
-          <div class="macro-val" id="protein-g">—g</div>
-          <div class="macro-name">Protein</div>
-        </div>
-        <div class="macro-item">
-          <div class="macro-val" id="carbs-g">—g</div>
-          <div class="macro-name">Carbs</div>
-        </div>
-        <div class="macro-item">
-          <div class="macro-val" id="fat-g">—g</div>
-          <div class="macro-name">Fat</div>
-        </div>
-      </div>
-      <p style="margin-top:1rem;font-size:.8rem;opacity:.7">Based on Mifflin-St Jeor formula. Adjust based on results over 2-4 weeks.</p>
+  </div>
+  <button class="calc-btn" onclick="calcMacros()">Calculate Macros →</button>
+  <div class="results" id="macro-result">
+    <h3 style="font-weight:700;margin-bottom:4px">Daily Macro Targets for <span id="m-kcal-show">—</span> calories</h3>
+    <div class="results-grid">
+      <div class="result-item"><div class="num" id="m-protein" style="color:#E94560">—</div><div class="unit">Protein</div></div>
+      <div class="result-item"><div class="num" id="m-carbs" style="color:#F4831F">—</div><div class="unit">Carbohydrates</div></div>
+      <div class="result-item"><div class="num" id="m-fat" style="color:#2DC653">—</div><div class="unit">Fat</div></div>
     </div>
   </div>
-
-  <div class="ad-unit"></div>
-
-  <div class="section" style="max-width:800px;margin:2rem auto;">
-    <h2 class="section-title">Understanding Your TDEE</h2>
-    <p>Your <strong>Total Daily Energy Expenditure (TDEE)</strong> is the total number of calories your body burns in a day, accounting for your basal metabolic rate (BMR) and activity level.</p>
-    
-    <h3>What is BMR?</h3>
-    <p>Basal Metabolic Rate is the energy your body needs just to stay alive — breathing, circulation, cell production. It accounts for about 60-70% of your TDEE.</p>
-    
-    <h3>How Are Macros Calculated?</h3>
-    <p>Our calculator uses research-backed macro ratios:</p>
-    <ul>
-      <li><strong>Protein:</strong> 0.8-1.2g per lb of body weight (supports muscle preservation)</li>
-      <li><strong>Fat:</strong> 25-30% of total calories (supports hormones and brain health)</li>
-      <li><strong>Carbohydrates:</strong> Remaining calories after protein and fat (primary energy source)</li>
-    </ul>
-
-    <h3>Tips for Hitting Your Macros</h3>
-    <ul>
-      <li>Weigh your food with a kitchen scale for accuracy</li>
-      <li>Use a tracking app like MyFitnessPal or Cronometer</li>
-      <li>Adjust calories based on real-world results every 2 weeks</li>
-      <li>Prioritize protein — it's the most important macro</li>
-      <li>Don't stress about hitting macros perfectly — within 10% is fine</li>
-    </ul>
-  </div>
-
-  <!-- AMAZON_AFFILIATE_LINK -->
-  <div style="background:#f8f9fa;border-radius:12px;padding:1.5rem;text-align:center;margin:2rem auto;max-width:600px;">
-    <strong>🛒 Level Up Your Tracking</strong>
-    <p style="margin:.5rem 0;color:#718096;font-size:.9rem">A food scale is the #1 tool for accurate macro tracking. Highly recommended!</p>
-  </div>
-
-  <script>
-  function calculate() {
-    const sex = document.getElementById('sex').value;
-    const age = parseFloat(document.getElementById('age').value);
-    const weight = parseFloat(document.getElementById('weight').value);
-    const height = parseFloat(document.getElementById('height').value);
-    const activity = parseFloat(document.getElementById('activity').value);
-    const goal = document.getElementById('goal').value;
-
-    if (!age || !weight || !height) {
-      alert('Please fill in all fields!');
-      return;
-    }
-
-    // Convert to metric
-    const weightKg = weight * 0.453592;
-    const heightCm = height * 2.54;
-
-    // Mifflin-St Jeor BMR
-    let bmr;
-    if (sex === 'male') {
-      bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + 5;
-    } else {
-      bmr = 10 * weightKg + 6.25 * heightCm - 5 * age - 161;
-    }
-
-    const tdee = Math.round(bmr * activity);
-    let targetCals;
-
-    if (goal === 'cut') targetCals = Math.round(tdee * 0.80);
-    else if (goal === 'bulk') targetCals = Math.round(tdee * 1.15);
-    else targetCals = tdee;
-
-    // Macros
-    const proteinG = Math.round(weight * 0.9); // 0.9g per lb
-    const fatG = Math.round(targetCals * 0.27 / 9);
-    const carbsG = Math.round((targetCals - proteinG * 4 - fatG * 9) / 4);
-
-    document.getElementById('tdee').textContent = tdee;
-    document.getElementById('calories').textContent = targetCals;
-    document.getElementById('protein-g').textContent = proteinG + 'g';
-    document.getElementById('carbs-g').textContent = Math.max(0, carbsG) + 'g';
-    document.getElementById('fat-g').textContent = fatG + 'g';
-
-    const results = document.getElementById('results');
-    results.classList.add('show');
-    results.scrollIntoView({behavior: 'smooth', block: 'nearest'});
-  }
-  </script>
+</div>
+<div class="ad-unit"><!-- Google AdSense --></div>
+<script>
+function calcTDEE(){
+  const age=+document.getElementById('age').value,
+        weight=+document.getElementById('weight').value,
+        height=+document.getElementById('height').value,
+        gender=document.getElementById('gender').value,
+        activity=+document.getElementById('activity').value;
+  if(!age||!weight||!height){alert('Please fill all fields');return;}
+  let bmr;
+  if(gender==='male') bmr=10*weight+6.25*height-5*age+5;
+  else bmr=10*weight+6.25*height-5*age-161;
+  const tdee=Math.round(bmr*activity);
+  const cut=Math.round(tdee*0.8),bulk=Math.round(tdee*1.1);
+  document.getElementById('tdee-result').classList.add('show');
+  document.getElementById('r-tdee').textContent=tdee;
+  document.getElementById('r-cut').textContent=cut;
+  document.getElementById('r-bulk').textContent=bulk;
+  document.getElementById('r-bmr').textContent=Math.round(bmr);
+  calcMacros(tdee);
+}
+function calcMacros(kcal){
+  kcal=kcal||+document.getElementById('m-kcal').value;
+  const goal=document.getElementById('m-goal').value;
+  let p,c,f;
+  if(goal==='lose'){p=0.35;f=0.25;c=0.40;}
+  else if(goal==='gain'){p=0.30;f=0.25;c=0.45;}
+  else{p=0.30;f=0.30;c=0.40;}
+  const pg=Math.round(kcal*p/4),fg=Math.round(kcal*f/9),cg=Math.round(kcal*c/4);
+  document.getElementById('macro-result').classList.add('show');
+  document.getElementById('m-protein').textContent=pg+'g';
+  document.getElementById('m-carbs').textContent=cg+'g';
+  document.getElementById('m-fat').textContent=fg+'g';
+  document.getElementById('m-kcal-show').textContent=kcal;
+}
+</script>
 </main>
 <footer>
-<div class="footer-grid">
-  <div class="footer-col">
-    <h4>🥗 NutriGuide</h4>
-    <p style="font-size:0.85rem;">Your trusted source for nutrition facts, healthy recipes, and food storage guides.</p>
-  </div>
-  <div class="footer-col">
-    <h4>Recipes</h4>
-    <ul>
-      <li><a href="/nutrition-guide/recipes/">All Recipes</a></li>
-      <li><a href="/nutrition-guide/recipes/chicken-breast-meal-prep.html">Meal Prep</a></li>
-      <li><a href="/nutrition-guide/recipes/overnight-oats.html">Breakfast</a></li>
-      <li><a href="/nutrition-guide/recipes/protein-smoothie.html">Smoothies</a></li>
-    </ul>
-  </div>
-  <div class="footer-col">
-    <h4>Nutrition</h4>
-    <ul>
-      <li><a href="/nutrition-guide/nutrition/">All Foods</a></li>
-      <li><a href="/nutrition-guide/nutrition/chicken-breast.html">Chicken Breast</a></li>
-      <li><a href="/nutrition-guide/nutrition/salmon.html">Salmon</a></li>
-      <li><a href="/nutrition-guide/nutrition/eggs.html">Eggs</a></li>
-    </ul>
-  </div>
-  <div class="footer-col">
-    <h4>Tools</h4>
-    <ul>
-      <li><a href="/nutrition-guide/tools/">TDEE Calculator</a></li>
-      <li><a href="/nutrition-guide/tools/">Macro Calculator</a></li>
-      <li><a href="/nutrition-guide/storage/">Food Storage Guide</a></li>
-    </ul>
-  </div>
-</div>
-<div class="footer-bottom">
-  <p>&copy; 2025 NutriGuide. All rights reserved.</p>
-  <p class="footer-disclaimer">This site is for informational purposes only. Always consult a registered dietitian for personalized advice. We may earn commissions from affiliate links.</p>
-</div>
+  <p>© 2026 NutritionGuide.pro · <a href="https://nicolceng.github.io/nutrition-guide/">Home</a> · <a href="https://nicolceng.github.io/nutrition-guide/recipes/">Recipes</a> · <a href="https://nicolceng.github.io/nutrition-guide/nutrition/">Nutrition Facts</a> · <a href="https://nicolceng.github.io/nutrition-guide/storage/">Food Storage</a> · <a href="https://nicolceng.github.io/nutrition-guide/tools/">Calculators</a></p>
+  <p style="margin-top:8px;font-size:11px">Nutritional information is for educational purposes only. Always consult a healthcare professional for medical advice.</p>
 </footer>
 </body></html>
